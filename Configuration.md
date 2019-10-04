@@ -34,21 +34,21 @@ items:
   # super-cool-item-2: ...
 ```
 # Examples
-#### `name`
+#### `name` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
     name: "&2&lSuper Cool Name"
     ...
 ```
-#### `item`
+#### `item` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
     item: "WHEAT"
     ...
 ```
-#### `lore`
+#### `lore` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
@@ -57,11 +57,26 @@ items:
      - "Line 2"
     ...
 ```
-#### `enchantments`
+#### `enchantments` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
-    enchantments: # list -> https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html
+    enchantments:
       - "ARROW_INFINITE:1"
+    ...
+```
+#### `unbreakable` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    unbreakable: true
+    ...
+```
+#### `itemflags` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    itemflags:
+     - ""
     ...
 ```
