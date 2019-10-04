@@ -2,15 +2,15 @@
 ### Valid fields for each item
 Field|Required|Notes|Example
 :--|:--|:--|:--
-`name`|true|Supports colour.|todo
-`item`|true|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|
+`name`|**true**|Supports colour.|todo
+`item`|**true**|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|
 `lore`|false|Supports colour.|
 `enchantments`|false|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html).|
 `unbreakable`|false|-|
 `itemflags`|false|Full list of supported itemflags [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).|
 `custommodeldata`|false|-|
 `attributemodifiers`|false|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin.|
-`on-use.commands`|true|-|
+`on-use.commands`|**true**|-|
 `on-use.consume`|false|Will consume by if unspecified.|
 `on-use.cooldown`|false|Not recommended for long cooldowns as they do not persist through restarts.|
 `on-use.messages`|false|Supports colour.|
@@ -34,4 +34,34 @@ items:
   # super-cool-item-2: ...
 ```
 # Examples
-todo
+#### `name`
+```yaml
+items:
+  item-id:
+    name: "&2&lSuper Cool Name"
+    ...
+```
+#### `item`
+```yaml
+items:
+  item-id:
+    item: "WHEAT"
+    ...
+```
+#### `lore`
+```yaml
+items:
+  item-id:
+    lore:
+     - "Line 1"
+     - "Line 2"
+    ...
+```
+#### `enchantments`
+```yaml
+items:
+  item-id:
+    enchantments: # list -> https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html
+      - "ARROW_INFINITE:1"
+    ...
+```
