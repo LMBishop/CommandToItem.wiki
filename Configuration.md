@@ -12,9 +12,9 @@ Field|Required|Notes|Example
 `attributemodifiers`|false|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin. Full list of attributes [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html) and operations [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html).|
 `on-use.commands`|**true**|-|
 `on-use.consume`|false|Will consume by if unspecified.|
-`on-use.cooldown`|false|Not recommended for long cooldowns as they do not persist through restarts.|
+`on-use.cooldown`|false|Measured in seconds. Not recommended for long cooldowns as they do not persist through restarts.|
 `on-use.messages`|false|Supports colour.|
-`on-use.sound`|false|Full list of supported sounds [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html)|
+`on-use.sound`|false|Full list of supported sounds [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).|
 ### Config layout
 ```yaml
 items:
@@ -108,20 +108,45 @@ items:
           equipmentslot: OFF_HAND
     ...
 ```
-#### `commands` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+#### `on-use.commands` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
     ...
     on-use:
       commands:
-       - "some command here"
+       - "some command here %player%"
 ```
-#### `consume` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+#### `on-use.consume` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
     ...
     on-use:
       consume: false
+```
+#### `on-use.cooldown` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    ...
+    on-use:
+      cooldown: 10
+```
+#### `on-use.messages` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    ...
+    on-use:
+      messages:
+       - "&cSome cool usage message here"
+```
+#### `on-use.sound` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    ...
+    on-use:
+      sound: "BLOCK_ANVIL_HIT"
 ```
