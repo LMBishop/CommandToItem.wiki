@@ -5,11 +5,11 @@ Field|Required|Notes|Example
 `name`|**true**|Supports colour.|todo
 `item`|**true**|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|
 `lore`|false|Supports colour.|
-`enchantments`|false|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html).|
+`enchantments`|false|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html). Should be in the format: "ENCHANTMENT_NAME:LEVEL".|
 `unbreakable`|false|-|
 `itemflags`|false|Full list of supported itemflags [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).|
 `custommodeldata`|false|-|
-`attributemodifiers`|false|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin.|
+`attributemodifiers`|false|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin. Full list of attributes [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html) and operations [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html).|
 `on-use.commands`|**true**|-|
 `on-use.consume`|false|Will consume by if unspecified.|
 `on-use.cooldown`|false|Not recommended for long cooldowns as they do not persist through restarts.|
@@ -77,6 +77,51 @@ items:
 items:
   item-id:
     itemflags:
-     - ""
+     - "HIDE_ATTRIBUTES"
     ...
+```
+#### `custommodeldata` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    custommodeldata: 12345
+    ...
+```
+#### `attributemodifiers` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    attributemodifiers:
+      - attribute: GENERIC_MOVEMENT_SPEED
+        modifier:
+          uuid: "49dc07dc-bfdb-4dc7-85d3-66ef52b51858"
+          name: "generic.movementSpeed"
+          operation: ADD_NUMBER
+          amount: 0.03
+          equipmentslot: HAND
+      - attribute: GENERIC_MOVEMENT_SPEED
+        modifier:
+          uuid: "e22513cf-b15f-4443-9e2f-103c0ff9731b"
+          name: "generic.movementSpeed"
+          operation: ADD_NUMBER
+          amount: 0.01
+          equipmentslot: OFF_HAND
+    ...
+```
+#### `commands` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    ...
+    on-use:
+      commands:
+       - "some command here"
+```
+#### `consume` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    ...
+    on-use:
+      consume: false
 ```
