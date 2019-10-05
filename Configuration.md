@@ -116,7 +116,8 @@ items:
     ...
     on-use:
       commands:
-       - "some command here %player%"
+       - "kill %player%"
+       - "executeas:player help"
 ```
 #### `on-use.consume` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
