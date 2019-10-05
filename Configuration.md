@@ -2,19 +2,19 @@
 ### Valid fields for each item
 Field|Required|Notes|Example
 :--|:--|:--|:--
-`name`|**true**|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#name-return)
-`item`|**true**|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#item-return)
-`lore`|false|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#lore-return)
-`enchantments`|false|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html). Should be in the format: "ENCHANTMENT_NAME:LEVEL".|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#enchantments-return)
-`unbreakable`|false|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#unbreakable-return)
-`itemflags`|false|Full list of supported itemflags [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#itemflags-return)
-`custommodeldata`|false|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#custommodeldata-return)
-`attributemodifiers`|false|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin. Full list of attributes [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html) and operations [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#attributemodifiers-return)
-`on-use.commands`|**true**|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usecommands-return)
-`on-use.consume`|false|Will consume by if unspecified.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-useconsume-return)
-`on-use.cooldown`|false|Measured in seconds. Not recommended for long cooldowns as they do not persist through restarts.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usecooldown-return)
-`on-use.messages`|false|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usemessages-return)
-`on-use.sound`|false|Full list of supported sounds [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usesound-return)
+`name`|✅|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#name-return)
+`item`|✅|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#item-return)
+`lore`|❌|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#lore-return)
+`enchantments`|❌|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html). Should be in the format: "ENCHANTMENT_NAME:LEVEL".|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#enchantments-return)
+`unbreakable`|❌|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#unbreakable-return)
+`itemflags`|❌|Full list of supported itemflags [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#itemflags-return)
+`custommodeldata`|❌|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#custommodeldata-return)
+`attributemodifiers`|❌|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin. Full list of attributes [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html) and operations [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#attributemodifiers-return)
+`on-use.commands`|✅|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usecommands-return)
+`on-use.consume`|❌|Will consume by if unspecified.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-useconsume-return)
+`on-use.cooldown`|❌|Measured in seconds. Not recommended for long cooldowns as they do not persist through restarts.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usecooldown-return)
+`on-use.messages`|❌|Supports colour.|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usemessages-return)
+`on-use.sound`|❌|Full list of supported sounds [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usesound-return)
 ### Config layout
 ```yaml
 items:
