@@ -1,3 +1,4 @@
+#### The default configuration can be found [here](https://github.com/LMBishop/CommandToItem/blob/master/src/main/resources/config.yml).
 # Fields
 ### Valid fields for each item
 Field|Required|Notes|Example
