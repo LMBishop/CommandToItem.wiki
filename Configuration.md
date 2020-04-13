@@ -6,7 +6,7 @@ Field|Required|Notes|Minecraft Version|Example
 `name`|✅|Supports colour.|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#name-return)
 `item`|✅|Full list of supported items [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#item-return)
 `lore`|❌|Supports colour.|1.8+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#lore-return)
-`enchantments`|❌|Full list of supported enchantments [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html). Should be in the format: "ENCHANTMENT_NAME:LEVEL".|1.8+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#enchantments-return)
+`enchantments`|❌|For 1.13+, you must use the namespaced enchantment name (see example) in the format {namespace}:{name}:{level}. For pre-1.13, you must use the spigot name (list [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)) in the format "{name}:{level}.|1.8+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#enchantments-return)
 `itemflags`|❌|Full list of supported itemflags [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).|1.8+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#itemflags-return)
 `unbreakable`|❌|-|1.13+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#unbreakable-return)
 `attributemodifiers`|❌|The UUID should always be specified otherwise the server will randomly generate one on each restart causing items already existing in the world to not be recognised by the plugin. Full list of attributes [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html) and operations [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/AttributeModifier.Operation.html).|1.13+|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#attributemodifiers-return)
@@ -62,15 +62,9 @@ items:
 ```yaml
 items:
   item-id:
-    enchantments:
-      - "ARROW_INFINITE:1"
-    ...
-```
-#### `unbreakable` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
-```yaml
-items:
-  item-id:
-    unbreakable: true
+                  # (pre-1.13) USE SPIGOT NAMES -> format "{enchantment}:{level}" -> https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html
+    enchantments: # (1.13+) USE VANILLA NAMES -> namespace for vanilla enchantments is "minecraft" -> format "{namespace}:{enchantment}:{level}"
+      - "minecraft:infinity:1"
     ...
 ```
 #### `itemflags` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
@@ -81,11 +75,11 @@ items:
      - "HIDE_ATTRIBUTES"
     ...
 ```
-#### `custommodeldata` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+#### `unbreakable` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
 ```yaml
 items:
   item-id:
-    custommodeldata: 12345
+    unbreakable: true
     ...
 ```
 #### `attributemodifiers` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
@@ -107,6 +101,13 @@ items:
           operation: ADD_NUMBER
           amount: 0.01
           equipmentslot: OFF_HAND
+    ...
+```
+#### `custommodeldata` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
+```yaml
+items:
+  item-id:
+    custommodeldata: 12345
     ...
 ```
 #### `on-use.commands` [(return)](https://github.com/LMBishop/CommandToItem/wiki/Configuration#valid-fields-for-each-item)
