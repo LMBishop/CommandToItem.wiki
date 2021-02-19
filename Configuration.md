@@ -16,7 +16,7 @@ Field|Required|Notes|Minecraft Version|Example
 `on-use.cooldown`|❌|Measured in seconds. Not recommended for long cooldowns as they do not persist through restarts.|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usecooldown-return)
 `on-use.messages`|❌|Supports colour.|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usemessages-return)
 `on-use.sound`|❌|Full list of supported sounds [here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).|-|[Jump](https://github.com/LMBishop/CommandToItem/wiki/Configuration#on-usesound-return)
-`options.permission-required`|❌|Permission will be "commandtoitem.use.<item-id>"|-|-
+`options.permission-required`|❌|Permission will be "`commandtoitem.use.<item-id>`"|-|-
 ### Config layout
 ```yaml
 items:
